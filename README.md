@@ -1,5 +1,10 @@
 # custom-compaction-plugin
 
+[![check](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/check.svg)](https://github.com/rjstone/custom-compaction-plugin/actions/workflows/check.yml)
+![tests](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/tests.svg)
+[![version](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/version.svg)](https://github.com/rjstone/custom-compaction-plugin/releases)
+![license](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/license.svg)
+
 Customizable conversation compaction for coding-agent harnesses. Instead of the harness's
 built-in "summarize and replace" step, you choose the summarizer (the session's own model or
 any OpenAI- or Anthropic-format endpoint), the summary prompt, and how much recent

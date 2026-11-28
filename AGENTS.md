@@ -61,6 +61,16 @@ Releasing `vX.Y.Z`:
 Tags must be `vX.Y.Z` (the marketplace ignores other forms, including `claude plugin tag`'s
 `name--vX.Y.Z`).
 
+## CI
+
+`.github/workflows/` holds three thin callers of the reusable workflows in
+[rjstone/plugin-ci](https://github.com/rjstone/plugin-ci) (`check`, `release`,
+`notify-marketplace`); its README documents the inputs. `check` runs `bash scripts/ci.sh` (this
+repo's own check: every plugin `icon.png` equals `assets/icon.png`), then `claude plugin
+validate` in both profiles and `claude plugin test claude-code/custom-compaction`. Don't add
+`claude plugin validate` or `claude plugin test` to `scripts/ci.sh`: the shared workflow runs
+them. On pushes to `main` it also renders the README badges onto the orphan `badges` branch.
+
 ## Live tests
 
 `tools/live-test/` drives headless sessions; see its README. Live tests cost model tokens: use a
