@@ -5,6 +5,9 @@
   "author": {
     "name": "rjstone"
   },
+  "homepage": "https://github.com/rjstone/custom-compaction-plugin",
+  "repository": "https://github.com/rjstone/custom-compaction-plugin",
+  "license": "MIT",
   "userConfig": {
     "mode": {
       "type": "string",

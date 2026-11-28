@@ -19,7 +19,7 @@ in `docs/`, tooling in `tools/`.
 - **Shared icon:** `assets/icon.png` (square PNG, 512-2048 px, under 2 MB; no SVG or WebP) is the one to
   edit. Each plugin folder carries an identical copy (for Claude Code: `.claude-plugin/icon.png`, found there
   with no `"icon"` key in `plugin.json`: the claude.ai marketplace sync warns about that key as unknown), because an install only fetches the plugin folder. After changing the icon,
-  copy it to every plugin folder; CI (`.github/workflows/check.yml`) fails if a copy differs.
+  copy it to every plugin folder; `scripts/ci.sh` (run by CI) fails if a copy differs.
 - Keep docs in sync: a behaviour change updates the plugin README, and a new finding or test
   result goes in `docs/` with the date and the harness version tested.
 
@@ -60,6 +60,16 @@ Releasing `vX.Y.Z`:
 
 Tags must be `vX.Y.Z` (the marketplace ignores other forms, including `claude plugin tag`'s
 `name--vX.Y.Z`).
+
+## CI
+
+`.github/workflows/` holds three thin callers of the reusable workflows in
+[rjstone/plugin-ci](https://github.com/rjstone/plugin-ci) (`check`, `release`,
+`notify-marketplace`); its README documents the inputs. `check` runs `bash scripts/ci.sh` (this
+repo's own check: every plugin `icon.png` equals `assets/icon.png`), then `claude plugin
+validate` in both profiles and `claude plugin test claude-code/custom-compaction`. Don't add
+`claude plugin validate` or `claude plugin test` to `scripts/ci.sh`: the shared workflow runs
+them. On pushes to `main` it also renders the README badges onto the orphan `badges` branch.
 
 ## Live tests
 
