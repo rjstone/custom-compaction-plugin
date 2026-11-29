@@ -1,11 +1,10 @@
-# Starts rjstone/plugin-marketplace's update workflow when a release tag is pushed, or by hand.
+# Reports a release tag to rjstone/plugin-marketplace again, by hand (release.yml already does it
+# once for every release).
 # The steps live in rjstone/plugin-ci (reusable workflow, called at @main).
 # Setup in this repo: variable MARKETPLACE_APP_CLIENT_ID and secret MARKETPLACE_APP_PRIVATE_KEY
 # (the GitHub App needs only "Actions: Read and write" on the marketplace repo).
 name: notify-marketplace
 on:
-  push:
-    tags: ['v*.*.*', '[0-9]*.[0-9]*.[0-9]*']
   workflow_dispatch:
     inputs:
       tag:

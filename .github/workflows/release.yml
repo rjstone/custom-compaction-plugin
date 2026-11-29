@@ -1,14 +1,36 @@
-# Publishes a GitHub Release with git-cliff notes when a vX.Y.Z tag is pushed.
-# The steps live in rjstone/plugin-ci (reusable workflow, called at @main).
+# Releases vX.Y.Z: tags it and publishes a GitHub Release with git-cliff notes, then tells the
+# marketplace (when MARKETPLACE_APP_CLIENT_ID and MARKETPLACE_APP_PRIVATE_KEY are set). Started by
+# a pushed "chore(release): vX.Y.Z" commit, by hand (Run workflow) or by a pushed vX.Y.Z tag.
+# The steps live in rjstone/plugin-ci (reusable workflow, called at @main); see AGENTS.md.
 name: release
 on:
   push:
+    branches: [main]
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which part of the version to raise
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      version:
+        description: Or the exact version to release (X.Y.Z); wins over bump
+        required: false
+        type: string
 permissions: {}
 jobs:
   release:
+    # On a push to main, only a release commit starts a release; other pushes show as skipped.
+    if: "${{ github.event_name != 'push' || github.ref_type == 'tag' || startsWith(github.event.head_commit.message, 'chore(release): v') }}"
     permissions:
-      contents: write
+      contents: write   # the release commit, the tag and the GitHub Release
+      actions: write    # to start check.yml on the release commit of a manual run
     uses: rjstone/plugin-ci/.github/workflows/release.yml@main
     with:
       plugin-path: claude-code/custom-compaction
+      bump: ${{ inputs.bump }}
+      version: ${{ inputs.version }}
+      client-id: ${{ vars.MARKETPLACE_APP_CLIENT_ID }}
+    secrets:
+      private-key: ${{ secrets.MARKETPLACE_APP_PRIVATE_KEY }}

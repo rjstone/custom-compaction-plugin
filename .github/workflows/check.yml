@@ -2,7 +2,7 @@
 # validation, the plugin's unit tests and, on main, the badges.
 # The steps live in rjstone/plugin-ci (reusable workflow, called at @main).
 name: check
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]   # workflow_dispatch: release.yml starts it after a manual release
 permissions:
   contents: read
 jobs:
