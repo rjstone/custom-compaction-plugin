@@ -1,8 +1,8 @@
 # custom-compaction-plugin
 
+[![version](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/version.svg)](https://github.com/rjstone/custom-compaction-plugin/releases)
 [![check](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/check.svg)](https://github.com/rjstone/custom-compaction-plugin/actions/workflows/check.yml)
 ![tests](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/tests.svg)
-[![version](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/version.svg)](https://github.com/rjstone/custom-compaction-plugin/releases)
 ![license](https://raw.githubusercontent.com/rjstone/custom-compaction-plugin/badges/license.svg)
 
 Customizable conversation compaction for coding-agent harnesses. Instead of the harness's
