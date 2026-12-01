@@ -23,14 +23,10 @@ applies. Only the `claude` harness is on.
   where the template's rules say (rule 4: its own load folder at the root, else a top-level
   folder named after the harness). Shared code (prompt template, transcript renderer) only
   moves to a shared place once a second harness actually needs it.
-- **Tests, two kinds:** the generator's node:test suite is `.tests/build.test.ts` (`npm test`),
-  not the template's `tests/build.test.ts`, because `claude plugin test .` runs every `*.test.ts`
-  under the plugin except in dot folders and `node_modules`, and a hooks-module test may import
-  only relative files and `claude-code`. So `tests/` holds only mod tests, `package.json`'s `test`
-  script is overridden in `plugin.config.json` (`packageJson`), and `tsconfig.json` includes
-  `.tests/` instead of `tests/` (the mod's tests import `claude-code`, which `tsc` can't
-  resolve). The template drift report warns about these files; that is expected. Don't
-  `--apply` the drift script without moving them back.
+- **Tests, two kinds:** the generator's node:test suite is the template's `.tests/build.test.ts`
+  (`npm test`), and `tests/` holds only the mod's tests (`claude plugin test .`, which skips dot
+  folders and `node_modules`; a hooks-module test may import only relative files and
+  `claude-code`). This is the template's own layout, so the drift report has no warnings for it.
 - Icon: `assets/icon.png` is the one to edit; the generator copies it to
   `.claude-plugin/icon.png`.
 - Keep docs in sync: a behaviour change updates `README.md`, and a new finding or test result
@@ -165,8 +161,12 @@ the plugin uses it; **doc** = described here only, not in the template.
 ├── amp/                          doc   Amp plugin module (<name>/index.ts)
 ├── scripts/                      core  the generator (build.ts, generate.ts, types.ts, frontmatter.ts),
 │                                       ci.sh (the repo's own checks), release.sh (makes a release's changes)
-├── tests/                        core  build.test.ts (generator tests; node:test, throwaway
-│                                       folders, no network)
+├── .tests/                       core  build.test.ts (generator tests; node:test, throwaway
+│                                       folders, no network). A dot folder because `claude plugin
+│                                       test .` runs every *.test.ts outside dot folders and
+│                                       node_modules, and would fail on the node:test suite
+├── tests/                        opt   the plugin's own tests, e.g. a mod's `claude plugin test`
+│                                       files (not created empty)
 ├── .github/workflows/                  three thin callers of rjstone/plugin-marketplace's reusable workflows (gen, from the `ci` config)
 │   ├── check.yml                 core  scripts/ci.sh, claude plugin validate, test counts; badges job
 │   ├── release.yml               core  tag, GitHub Release and marketplace notice, from a release commit,
@@ -212,7 +212,7 @@ properties); `tsconfig.json` enforces it with `erasableSyntaxOnly`.
 | `node scripts/build.ts` (`npm run build`) | writes every generated file; deletes generated files whose harness is off or whose input is gone |
 | `node scripts/build.ts --check` (`npm run check`) | exits 1 on a missing, stale or leftover generated file, or on a content error |
 | `--root <dir>` | run against another plugin folder |
-| `npm test` | generator tests |
+| `npm test` | generator tests (`node --test .tests/*.test.ts`; `.tests/` so `claude plugin test` skips them) |
 | `npm run typecheck` | `tsc` strict (installs `typescript` and `@types/node` into the git-ignored `node_modules`) |
 
 Modules: `types.ts` (config shape, `validateConfig`, `nameProblem`), `frontmatter.ts`
@@ -432,7 +432,7 @@ workflows. Pass event values to scripts through `env:`, never by `${{ }}` inside
 ## Staying in step with the template
 
 A plugin made from the template keeps some files identical to the template's: the generator
-modules, their test, `tsconfig.json`, the three workflow callers, `CLAUDE.md`, and this file
+modules, their test (`.tests/build.test.ts`), `tsconfig.json`, the three workflow callers, `CLAUDE.md`, and this file
 from the `template-reference` marker to the end. The list and the script that compares them are
 not in the plugin: they live on the template's `maintenance` branch (`scripts/template-files.txt`
 and `scripts/template-drift.sh`).

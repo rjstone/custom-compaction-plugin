@@ -531,7 +531,7 @@ export function plan(root: string, configPath = join(root, 'plugin.config.json')
     scripts: {
       build: 'node scripts/build.ts',
       check: 'node scripts/build.ts --check',
-      test: 'node --test tests/*.test.ts',
+      test: 'node --test .tests/*.test.ts',
       typecheck: 'npm install --no-save --no-package-lock --silent typescript@5.9 @types/node@22 && tsc -p .',
     },
   }), c.packageJson)));
