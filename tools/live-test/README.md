@@ -54,7 +54,7 @@ To make Haiku read whole files, prefix each question in the JSON with a `prompt`
 "Find the note in <NOTES_DIR> that covers this question, read that note in full, then answer: ..."
 (the driver sends `prompt` when present, else `question`).
 
-Other environment variables: `PLUGIN_DIR` (default: this repo's `claude-code/custom-compaction`),
+Other environment variables: `PLUGIN_DIR` (default: this repo's root),
 `EXTRA_PLUGIN_DIRS` (colon-separated, more `--plugin-dir`s), `CONT_SID`, `START_TURN`, `Q_OFFSET` and
 `INIT_CTX` to continue an existing session. The mod options the driver writes (DeepSeek on OpenCode
 Go, `saveSummaries: true`) are at the top of `driver.py`.

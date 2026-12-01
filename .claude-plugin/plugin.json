@@ -8,6 +8,12 @@
   "homepage": "https://github.com/rjstone/custom-compaction-plugin",
   "repository": "https://github.com/rjstone/custom-compaction-plugin",
   "license": "MIT",
+  "keywords": [
+    "compaction",
+    "summarizer",
+    "context",
+    "mod"
+  ],
   "userConfig": {
     "mode": {
       "type": "string",

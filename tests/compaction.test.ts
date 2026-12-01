@@ -1,4 +1,4 @@
-// Run with: claude plugin test claude-code/custom-compaction
+// Run with: claude plugin test .
 // Hooks registered on `on` here sit beneath the mod and stand in for the
 // engine: `model.complete` fakes the summarizer, `session.compact` fakes the
 // built-in compaction (what the mod's next(e) reaches).

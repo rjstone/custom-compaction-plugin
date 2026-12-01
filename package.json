@@ -1,0 +1,28 @@
+{
+  "name": "custom-compaction",
+  "version": "0.8.1",
+  "description": "Replaces Claude Code's built-in compaction with a custom summarizer prompt and transcript layout; the summarizer can be any OpenAI- or Anthropic-compatible endpoint.",
+  "license": "MIT",
+  "author": "rjstone",
+  "homepage": "https://github.com/rjstone/custom-compaction-plugin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rjstone/custom-compaction-plugin.git"
+  },
+  "type": "module",
+  "keywords": [
+    "compaction",
+    "summarizer",
+    "context",
+    "mod"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "node scripts/build.ts --check",
+    "test": "node --test .tests/*.test.ts",
+    "typecheck": "npm install --no-save --no-package-lock --silent typescript@5.9 @types/node@22 && tsc -p ."
+  }
+}

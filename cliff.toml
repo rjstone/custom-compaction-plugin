@@ -1,3 +1,4 @@
+# Generated from plugin.config.json by scripts/build.ts; don't edit by hand. Change the config and rebuild.
 # git-cliff config: https://git-cliff.org/docs/configuration
 # Generate:  npx git-cliff@2.14.2 -o CHANGELOG.md                (all releases + unreleased)
 # Release:   npx git-cliff@2.14.2 --tag vX.Y.Z -o CHANGELOG.md   (before tagging vX.Y.Z)
@@ -30,20 +31,18 @@ footer = ""
 trim = true
 
 [git]
-# Conventional commits from 2026-11-27 on; older release commits look like
-# "custom-compaction 0.6.0: ..." and are kept as "Changes" (filter_unconventional = false).
+# Conventional commits (see AGENTS.md); anything else lands under "Changes".
 conventional_commits = true
 filter_unconventional = false
 split_commits = false
 protect_breaking_commits = true
 commit_preprocessors = [
-  # "custom-compaction 0.6.0: run curl directly" -> "run curl directly (0.6.0)"
-  { pattern = '^custom-compaction ([0-9]+\.[0-9]+\.[0-9]+)(?: [^:\n]*)?: ([^\n]*)', replace = '${2} (${1})' },
+  { pattern = "^custom-compaction ([0-9]+\\.[0-9]+\\.[0-9]+)(?: [^:\\n]*)?: ([^\\n]*)", replace = "${2} (${1})" },
 ]
 commit_parsers = [
   { message = "^Initial commit", skip = true },
-  { message = "^Merge (pull request|branch)", skip = true },
   { message = "^chore\\(release\\)", skip = true },
+  { message = "^Merge (pull request|branch)", skip = true },
   { message = "^feat", group = "<!-- 0 -->Features" },
   { message = "^fix", group = "<!-- 1 -->Fixes" },
   { message = "^perf", group = "<!-- 2 -->Performance" },

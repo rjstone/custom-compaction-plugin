@@ -1,6 +1,6 @@
 # The resume bug and its fix
 
-> Part of [custom-compaction-plugin](../README.md). Plugin docs: [claude-code/custom-compaction](../claude-code/custom-compaction/README.md).
+> Part of [custom-compaction-plugin](../README.md). Plugin docs: the [README](../README.md).
 
 **Summary.** When a `session.compact` hook hands back kept messages that carry tool results
 with their engine `handle`, Claude Code writes those tool-result rows again with their
@@ -46,7 +46,7 @@ chain, between turns or not. The engine probably resolves a tool result's
 parent by `tool_use_id`. Report it with `/feedback`.
 
 **Fix (0.4.0, `tailMode: text`, default):** hand back no engine messages. The
-tail is rebuilt as plain text (see [How replace mode works](../claude-code/custom-compaction/README.md)),
+tail is rebuilt as plain text (see [How replace mode works](../README.md#how-replace-mode-works)),
 so every row after the boundary is written fresh and chains to the summary.
 
 **Control run (`mode: off`, core compacts), confirmed.** A fixed question

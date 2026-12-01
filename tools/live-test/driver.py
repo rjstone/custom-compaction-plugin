@@ -3,7 +3,7 @@
 # fixed question script, per-turn context size, compaction lines, final transcript chain check.
 # usage: driver.py <run-dir> <questions.json> <mode> [window]
 # env:   NOTES_DIR (required: the folder the questions are about), PLUGIN_DIR (default: this repo's
-#        claude-code/custom-compaction), EXTRA_PLUGIN_DIRS (colon-separated), AUTO_TRIGGER (core|replace),
+#        root), EXTRA_PLUGIN_DIRS (colon-separated), AUTO_TRIGGER (core|replace),
 #        COMPACT_AT_TOKENS (send /compact once context reaches this), N_COMPACT (stop after this many
 #        hook compactions, then 2 turns + a recall question), CONT_SID/START_TURN/Q_OFFSET/INIT_CTX (continue
 #        an existing session), OPENCODE_API_KEY (summarizer key; a placeholder where a proxy injects it).
@@ -12,7 +12,7 @@ W, QF, MODE = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3]
 WINDOW = sys.argv[4] if len(sys.argv) > 4 else '200000'
 os.makedirs(W, exist_ok=True)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PLUGIN = os.environ.get('PLUGIN_DIR', os.path.join(REPO, 'claude-code', 'custom-compaction'))
+PLUGIN = os.environ.get('PLUGIN_DIR', REPO)
 NOTES = os.environ['NOTES_DIR']
 EXTRA = [p for p in os.environ.get('EXTRA_PLUGIN_DIRS', '').split(':') if p]
 THRESH = int(os.environ.get('COMPACT_AT_TOKENS', '99999999'))

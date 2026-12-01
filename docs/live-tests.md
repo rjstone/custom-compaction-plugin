@@ -1,6 +1,6 @@
 # Live tests (Claude Code 2.1.332, 2026-11-26)
 
-> Part of [custom-compaction-plugin](../README.md). Plugin docs: [claude-code/custom-compaction](../claude-code/custom-compaction/README.md).
+> Part of [custom-compaction-plugin](../README.md). Plugin docs: the [README](../README.md).
 
 All runs were headless: one `claude -p` process per turn (`--session-id`, then `--resume`)
 on Haiku, the mod loaded with `--plugin-dir`, read-only tools, questions about a personal

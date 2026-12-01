@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Turns the working tree into release X.Y.Z: sets the version in the plugin manifest and
-# regenerates CHANGELOG.md. It commits nothing.
+# Turns the working tree into release X.Y.Z: sets the version in plugin.config.json, rebuilds the
+# generated files and regenerates CHANGELOG.md. It commits nothing.
 # By hand: run it, commit everything as "chore(release): vX.Y.Z" and push main; the release
 # workflow tags and publishes. A manual run of that workflow runs this script itself.
 # Usage: bash scripts/release.sh X.Y.Z
@@ -21,5 +21,6 @@ node -e '
     process.exit(1);
   }
   fs.writeFileSync(file, text);
-' claude-code/custom-compaction/.claude-plugin/plugin.json "$version"
+' plugin.config.json "$version"
+node scripts/build.ts
 npx -y git-cliff@2.14.2 --tag "v$version" -o CHANGELOG.md

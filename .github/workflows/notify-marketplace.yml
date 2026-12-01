@@ -1,6 +1,7 @@
-# Reports a release tag to rjstone/plugin-marketplace again, by hand (release.yml already does it
+# Reports a release tag to the marketplace again, by hand (release.yml already does it
 # once for every release).
-# The steps live in rjstone/plugin-ci (reusable workflow, called at @main).
+# Generated from plugin.config.json by scripts/build.ts; don't edit by hand. The steps live in the
+# CI repo named by `ci.repo` (reusable workflow, called at `ci.ref`).
 # Setup in this repo: variable MARKETPLACE_APP_CLIENT_ID and secret MARKETPLACE_APP_PRIVATE_KEY
 # (the GitHub App needs only "Actions: Read and write" on the marketplace repo).
 name: notify-marketplace
@@ -15,7 +16,7 @@ permissions:
   contents: read
 jobs:
   notify:
-    uses: rjstone/plugin-ci/.github/workflows/notify-marketplace.yml@main
+    uses: rjstone/plugin-marketplace/.github/workflows/plugin-notify-marketplace.yml@main
     with:
       tag: ${{ inputs.tag }}
       client-id: ${{ vars.MARKETPLACE_APP_CLIENT_ID }}

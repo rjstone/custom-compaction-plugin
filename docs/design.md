@@ -1,6 +1,6 @@
 # Design: why a mod and not shell hooks
 
-> Part of [custom-compaction-plugin](../README.md). Plugin docs: [claude-code/custom-compaction](../claude-code/custom-compaction/README.md).
+> Part of [custom-compaction-plugin](../README.md). Plugin docs: the [README](../README.md).
 
 The goal was: cancel compaction, run a custom compaction, clear the context,
 and load the custom compacted context in its place. Shell (settings.json)
